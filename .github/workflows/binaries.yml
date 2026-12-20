@@ -544,7 +544,7 @@ jobs:
           fetch-depth: 0
           show-progress: 'false'
       - name: Fetch upstream release tags
-        if: needs.conditions.outputs.should-build == 'true' && github.repository == 'JabRef/jabref-black-forest'
+        if: needs.conditions.outputs.should-build == 'true' && github.repository != 'JabRef/jabref'
         run: git fetch https://github.com/JabRef/jabref.git 'refs/tags/*:refs/tags/*'
       - name: Install GitVersion
         if: needs.conditions.outputs.should-build == 'true'
