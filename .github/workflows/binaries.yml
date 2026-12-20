@@ -839,7 +839,7 @@ jobs:
           archivePortable: ${{ matrix.archivePortableJabKit }}
           archForDebianRepack: ${{ matrix.archForDebianRepack }}
           suffix: ${{ matrix.suffix }}
-          uploadAsArtifact: "${{ github.event.inputs.upload-as-artifact }}"
+          uploadAsArtifact: "${{ (github.event_name == 'push' && github.repository != 'JabRef/jabref') || github.event.inputs.upload-as-artifact }}"
           subdir: "/tools"
           secretsPresent: "${{ needs.conditions.outputs.secretspresent }}"
       - uses: ./.github/actions/package
@@ -860,7 +860,7 @@ jobs:
           archivePortable: ${{ matrix.archivePortableJabLS }}
           archForDebianRepack: ${{ matrix.archForDebianRepack }}
           suffix: ${{ matrix.suffix }}
-          uploadAsArtifact: "${{ github.event.inputs.upload-as-artifact }}"
+          uploadAsArtifact: "${{ (github.event_name == 'push' && github.repository != 'JabRef/jabref') || github.event.inputs.upload-as-artifact }}"
           subdir: "/tools"
           secretsPresent: "${{ needs.conditions.outputs.secretspresent }}"
       - uses: ./.github/actions/package
@@ -880,7 +880,7 @@ jobs:
           archivePortable: 'NONE'
           archForDebianRepack: ${{ matrix.archForDebianRepack }}
           suffix: ${{ matrix.suffix }}
-          uploadAsArtifact: "${{ github.event.inputs.upload-as-artifact }}"
+          uploadAsArtifact: "${{ (github.event_name == 'push' && github.repository != 'JabRef/jabref') || github.event.inputs.upload-as-artifact }}"
           subdir: "/tools"
           secretsPresent: "${{ needs.conditions.outputs.secretspresent }}"
       - uses: ./.github/actions/package
@@ -901,7 +901,7 @@ jobs:
           archivePortable: ${{ matrix.archivePortable }}
           archForDebianRepack: ${{ matrix.archForDebianRepack }}
           suffix: ${{ matrix.suffix }}
-          uploadAsArtifact: "${{ github.event.inputs.upload-as-artifact }}"
+          uploadAsArtifact: "${{ (github.event_name == 'push' && github.repository != 'JabRef/jabref') || github.event.inputs.upload-as-artifact }}"
           subdir: ""
           secretsPresent: "${{ needs.conditions.outputs.secretspresent }}"
 

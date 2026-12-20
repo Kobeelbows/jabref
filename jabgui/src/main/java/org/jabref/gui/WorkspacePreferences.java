@@ -73,8 +73,8 @@ public class WorkspacePreferences {
                 Language.getLanguageFor(Locale.getDefault().getLanguage()), // Default language
                 false,                                                      // Default font size override
                 DEF_FONT_SIZE,                                              // Default font size
-                ThemePreset.JABREF,                                         // Default theme
-                ThemeColorScheme.FOLLOW_SYSTEM,                             // Default color scheme is follow system
+                ThemePreset.MATERIAL_3,                                     // Default theme
+                ThemeColorScheme.DARK,                                      // Default color scheme is dark
                 null,                                                       // Custom theme
                 true,                                                       // Default open last edited
                 true,                                                       // Default show advanced hints

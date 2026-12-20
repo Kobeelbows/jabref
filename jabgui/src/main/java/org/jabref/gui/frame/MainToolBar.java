@@ -108,7 +108,7 @@ public class MainToolBar extends ToolBar {
         // Setup Toolbar
 
         getItems().addAll(
-                new HBox(
+                new HBox(2,
                         factory.createIconButton(StandardActions.NEW_LIBRARY, new NewDatabaseAction(frame, preferences)),
                         factory.createIconButton(StandardActions.OPEN_LIBRARY, new OpenDatabaseAction(frame, preferences, aiService, dialogService, stateManager, fileUpdateMonitor, entryTypesManager, clipBoardManager, taskExecutor, gitHandlerRegistry, nativeDesktop)),
                         factory.createIconButton(StandardActions.SAVE_LIBRARY, new SaveAction(SaveAction.SaveMethod.SAVE, frame::getCurrentLibraryTab, dialogService, preferences, stateManager, entryTypesManager, journalAbbreviationRepository))),
@@ -119,20 +119,20 @@ public class MainToolBar extends ToolBar {
 
                 rightSpacer,
 
-                new HBox(
+                new HBox(2,
                         factory.createIconButton(StandardActions.ADD_ENTRY_IMMEDIATE, new NewEntryAction(true, frame::getCurrentLibraryTab, dialogService, preferences, stateManager)),
                         factory.createIconButton(StandardActions.ADD_ENTRY, new NewEntryAction(false, frame::getCurrentLibraryTab, dialogService, preferences, stateManager)),
                         factory.createIconButton(StandardActions.DELETE_ENTRY, new EditAction(StandardActions.DELETE_ENTRY, frame::getCurrentLibraryTab, stateManager))),
 
                 new Separator(Orientation.VERTICAL),
 
-                new HBox(
+                new HBox(2,
                         factory.createIconButton(StandardActions.BACK, backCommand),
                         factory.createIconButton(StandardActions.FORWARD, forwardCommand)),
 
                 new Separator(Orientation.VERTICAL),
 
-                new HBox(
+                new HBox(2,
                         factory.createIconButton(StandardActions.UNDO, new UndoAction(dialogService, stateManager)),
                         factory.createIconButton(StandardActions.REDO, new RedoAction(dialogService, stateManager)),
                         factory.createIconButton(StandardActions.CUT, new EditAction(StandardActions.CUT, frame::getCurrentLibraryTab, stateManager)),
@@ -141,14 +141,14 @@ public class MainToolBar extends ToolBar {
 
                 new Separator(Orientation.VERTICAL),
 
-                new HBox(
+                new HBox(2,
                         pushToApplicationButton,
                         factory.createIconButton(StandardActions.GENERATE_CITE_KEYS, new GenerateCitationKeyAction(frame::getCurrentLibraryTab, dialogService, stateManager, taskExecutor, preferences)),
                         factory.createIconButton(StandardActions.CLEANUP_ENTRIES, new CleanupAction(frame::getCurrentLibraryTab, preferences, dialogService, stateManager, taskExecutor, journalAbbreviationRepository))),
 
                 new Separator(Orientation.VERTICAL),
 
-                new HBox(
+                new HBox(2,
                         factory.createIconButton(StandardActions.INFOCENTER, new SimpleCommand() {
                             @Override
                             public void execute() {
@@ -160,10 +160,10 @@ public class MainToolBar extends ToolBar {
 
                 new Separator(Orientation.VERTICAL),
 
-                new HBox(
+                new HBox(2,
                         factory.createIconButton(StandardActions.OPEN_GITHUB, new OpenBrowserAction("https://github.com/JabRef/jabref", dialogService, nativeDesktop))));
 
-        leftSpacer.setPrefWidth(50);
+        leftSpacer.setPrefWidth(24);
         leftSpacer.setMinWidth(Region.USE_PREF_SIZE);
         leftSpacer.setMaxWidth(Region.USE_PREF_SIZE);
         HBox.setHgrow(globalSearchBar, Priority.ALWAYS);

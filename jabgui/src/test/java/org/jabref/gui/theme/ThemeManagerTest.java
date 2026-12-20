@@ -110,7 +110,7 @@ class ThemeManagerTest {
         themeManager.updateCssOnScene(scene);
 
         assertEquals(List.of(
-                ThemePreset.JABREF.getStyleSheet().getSceneStylesheetLocation(),
+                ThemePreset.MATERIAL_3.getStyleSheet().getSceneStylesheetLocation(),
                 ThemeManager.JABREF_BASE_STYLE_SHEET.getSceneStylesheetLocation()), scene.getStylesheets());
     }
 
@@ -335,6 +335,35 @@ class ThemeManagerTest {
         assertEquals(List.of("font-size-16"), fontSizeStyleClasses(replacementRoot));
     }
 
+    @Test
+    void secondaryWindowWithoutStylesheetsReceivesActiveTheme() {
+        WorkspacePreferences workspacePreferences = WorkspacePreferences.getDefault();
+        workspacePreferences.setTheme(ThemePreset.MATERIAL_3);
+        workspacePreferences.setColorScheme(ThemeColorScheme.DARK);
+        ThemeManager themeManager = createThemeManager(workspacePreferences);
+
+        AtomicReference<List<String>> installedStylesheets = new AtomicReference<>();
+        AtomicReference<ColorScheme> installedColorScheme = new AtomicReference<>();
+        JavaFxExtension.invokeAndWait(() -> {
+            Stage secondaryStage = new Stage();
+            Scene scene = new Scene(new StackPane());
+            secondaryStage.setScene(scene);
+            secondaryStage.show();
+            installedStylesheets.set(List.copyOf(scene.getStylesheets()));
+            installedColorScheme.set(scene.getPreferences().getColorScheme());
+            // Also verify this manager explicitly installs MATERIAL_3 without other test managers interfering.
+            themeManager.updateCssOnScene(scene);
+            assertEquals(List.of(
+                    ThemePreset.MATERIAL_3.getStyleSheet().getSceneStylesheetLocation(),
+                    ThemeManager.JABREF_BASE_STYLE_SHEET.getSceneStylesheetLocation()), scene.getStylesheets());
+            secondaryStage.close();
+        });
+
+        assertTrue(installedStylesheets.get().contains(ThemeManager.JABREF_BASE_STYLE_SHEET.getSceneStylesheetLocation()),
+                "secondary window should automatically receive the base stylesheet");
+        assertEquals(ColorScheme.DARK, installedColorScheme.get());
+    }
+
     private static List<String> fontSizeStyleClasses(Parent parent) {
         return parent.getStyleClass().stream().filter(styleClass -> styleClass.startsWith("font-size-")).toList();
     }
@@ -441,7 +470,7 @@ class ThemeManagerTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = ThemePreset.class, names = {"JABREF", "NORD"})
+    @EnumSource(value = ThemePreset.class, names = {"JABREF", "MATERIAL_3", "NORD"})
     void indexColumnRemainsRightAlignedInTallRows(ThemePreset theme) {
         JavaFxExtension.invokeAndWait(() -> {
             TableView<String> table = new TableView<>();
@@ -464,7 +493,7 @@ class ThemeManagerTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = ThemePreset.class, names = {"JABREF", "NORD"})
+    @EnumSource(value = ThemePreset.class, names = {"JABREF", "MATERIAL_3", "NORD"})
     void shortcutIconsFitTheirCompactRightAlignedCells(ThemePreset theme) {
         JavaFxExtension.invokeAndWait(() -> {
             TreeTableView<String> table = new TreeTableView<>(new TreeItem<>("Action"));

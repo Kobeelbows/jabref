@@ -53,9 +53,9 @@ import tools.maran.svg.materialdesign.MDITechnology;
 @NullMarked
 public class IconTheme {
 
-    public static final Color DEFAULT_DISABLED_COLOR = Color.web("#c8c8c8");
-    public static final Color DEFAULT_GROUP_COLOR = Color.web("#8a8a8a");
-    public static final Color SELECTED_COLOR = Color.web("#50618F");
+    public static final Color DEFAULT_DISABLED_COLOR = Color.web("#7D7A83");
+    public static final Color DEFAULT_GROUP_COLOR = Color.web("#8C8894");
+    public static final Color SELECTED_COLOR = Color.web("#7C65C8");
     private static final List<String> LOGO_SET = List.of(
             "jabrefIcon16",
             "jabrefIcon20",
@@ -196,7 +196,7 @@ public class IconTheme {
         FILE_STAR(MaterialDesignF.FILE_STAR),
         PDF_METADATA_READ(MaterialDesignF.FORMAT_ALIGN_TOP),
         PDF_METADATA_WRITE(MaterialDesignF.FORMAT_ALIGN_BOTTOM),
-        ADVANCED_SEARCH(Color.CYAN, MaterialDesignM.MAGNIFY),
+        ADVANCED_SEARCH(Color.web("#1F9AAF"), MaterialDesignM.MAGNIFY),
         PREFERENCES(MaterialDesignC.COG),
         SELECTORS(MaterialDesignS.STAR_SETTINGS),
         HELP(MaterialDesignH.HELP_CIRCLE),
@@ -208,9 +208,9 @@ public class IconTheme {
         MAKE_KEY(MaterialDesignK.KEY_VARIANT),
         CLEANUP_ENTRIES(MaterialDesignB.BROOM),
         PRIORITY(MaterialDesignF.FLAG),
-        PRIORITY_HIGH(Color.RED, MaterialDesignF.FLAG),
-        PRIORITY_MEDIUM(Color.ORANGE, MaterialDesignF.FLAG),
-        PRIORITY_LOW(Color.rgb(25, 118, 210, 1), MaterialDesignF.FLAG),
+        PRIORITY_HIGH(Color.web("#E5534B"), MaterialDesignF.FLAG),
+        PRIORITY_MEDIUM(Color.web("#D08400"), MaterialDesignF.FLAG),
+        PRIORITY_LOW(Color.web("#3F82E8"), MaterialDesignF.FLAG),
         PRINTED(MaterialDesignP.PRINTER),
         RANKING(MaterialDesignS.STAR),
         RANK1(MaterialDesignS.STAR, MaterialDesignS.STAR_OUTLINE, MaterialDesignS.STAR_OUTLINE, MaterialDesignS.STAR_OUTLINE, MaterialDesignS.STAR_OUTLINE),
@@ -244,8 +244,8 @@ public class IconTheme {
         ADD_ROW(MaterialDesignS.SERVER_PLUS),
         REMOVE_ROW(MaterialDesignS.SERVER_MINUS),
         PICTURE(MaterialDesignF.FILE_IMAGE),
-        READ_STATUS_READ(Color.rgb(46, 165, 50, 1), MaterialDesignE.EYE),
-        READ_STATUS_SKIMMED(Color.ORANGE, MaterialDesignE.EYE),
+        READ_STATUS_READ(Color.web("#2F9E44"), MaterialDesignE.EYE),
+        READ_STATUS_SKIMMED(Color.web("#D08400"), MaterialDesignE.EYE),
         READ_STATUS(MaterialDesignE.EYE),
         RELEVANCE(MaterialDesignS.STAR_CIRCLE),
         // The golden color is used only to indicate that an entry is marked as relevant in the table;
@@ -253,7 +253,7 @@ public class IconTheme {
         // https://github.com/JabRef/jabref/pull/17356, aiming for consistency with the colored Priority and Read Status icons.
         // The amber shade is intended to remain visible in both light and dark themes,
         // although its contrast against a white background may be limited.
-        RELEVANT_COLORED(Color.rgb(255, 179, 0), MaterialDesignS.STAR_CIRCLE),
+        RELEVANT_COLORED(Color.web("#B58900"), MaterialDesignS.STAR_CIRCLE),
         MERGE_ENTRIES(MaterialDesignC.COMPARE),
         CONNECT_OPEN_OFFICE(MaterialDesignO.OPEN_IN_APP),
         PLAIN_TEXT_IMPORT_TODO(MaterialDesignC.CHECKBOX_BLANK_CIRCLE_OUTLINE),
@@ -263,7 +263,7 @@ public class IconTheme {
         MOVE_TAB_ARROW(MaterialDesignA.ARROW_UP_BOLD),
         OPTIONAL(MaterialDesignL.LABEL_OUTLINE),
         REQUIRED(MaterialDesignL.LABEL),
-        INTEGRITY_FAIL(Color.RED, MaterialDesignC.CLOSE_CIRCLE),
+        INTEGRITY_FAIL(Color.web("#E5534B"), MaterialDesignC.CLOSE_CIRCLE),
         INTEGRITY_INFO(MaterialDesignI.INFORMATION),
         INTEGRITY_WARN(MaterialDesignA.ALERT_CIRCLE),
         INTEGRITY_SUCCESS(MaterialDesignC.CHECKBOX_MARKED_CIRCLE_OUTLINE),

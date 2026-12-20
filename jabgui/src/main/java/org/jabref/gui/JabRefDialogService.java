@@ -383,6 +383,7 @@ public class JabRefDialogService implements DialogService {
         Dialog<String> dialog = new Dialog<>();
         dialog.setTitle(title);
         dialog.setHeaderText(header);
+        dialog.initOwner(mainWindow);
 
         CustomPasswordField passwordField = new CustomPasswordField();
 

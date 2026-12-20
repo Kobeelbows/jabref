@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 @AllowedToUseClassGetResource("The previews are bundled next to the themes.")
 public enum ThemePreset {
     JABREF(Localization.lang("JabRef theme"), "themes.jabref.org/jabref-theme.css", null),
+    MATERIAL_3("Material 3 Dark", "material3/material3.css", null),
     EVERFOREST("Everforest", "themes.jabref.org/everforest.css", JABREF),
     NORD("Nord", "themes.jabref.org/nord.css", JABREF),
     PAPERS("Papers", "themes.jabref.org/papers.css", JABREF),
@@ -67,13 +68,13 @@ public enum ThemePreset {
 
     public static ThemePreset of(String themePreset) {
         if (themePreset == null) {
-            return JABREF;
+            return MATERIAL_3;
         }
 
         try {
             return valueOf(themePreset);
         } catch (IllegalArgumentException _) {
-            return JABREF;
+            return MATERIAL_3;
         }
     }
 

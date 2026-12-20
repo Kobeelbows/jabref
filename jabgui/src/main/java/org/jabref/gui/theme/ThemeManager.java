@@ -72,8 +72,8 @@ public class ThemeManager {
     private @Nullable FileUpdateListener parentCssLiveUpdate;
     private @Nullable FileUpdateListener customCssLiveUpdate;
 
-    private ThemePreset theme = ThemePreset.JABREF;
-    private ThemeColorScheme colorScheme = ThemeColorScheme.FOLLOW_SYSTEM;
+    private ThemePreset theme = ThemePreset.MATERIAL_3;
+    private ThemeColorScheme colorScheme = ThemeColorScheme.DARK;
     private @Nullable StyleSheet customTheme;
 
     public ThemeManager(WorkspacePreferences workspacePreferences,
@@ -146,6 +146,10 @@ public class ThemeManager {
     }
 
     private void registerScene(Scene scene) {
+        String baseStylesheet = JABREF_BASE_STYLE_SHEET.getSceneStylesheetLocation();
+        if (!scene.getStylesheets().contains(baseStylesheet)) {
+            updateCssOnScene(scene);
+        }
         updateColorSchemeOnScene(scene);
         updateFontStyleForScene(scene);
         if (scene.getProperties().putIfAbsent(fontSizeFollowsRootKey, Boolean.TRUE) != null) {
@@ -180,7 +184,7 @@ public class ThemeManager {
             return;
         }
 
-        ThemePreset newTheme = Optional.ofNullable(workspacePreferences.getTheme()).orElse(ThemePreset.JABREF);
+        ThemePreset newTheme = Optional.ofNullable(workspacePreferences.getTheme()).orElse(ThemePreset.MATERIAL_3);
 
         boolean cssChanged = false;
         if (theme != newTheme) {
@@ -193,7 +197,7 @@ public class ThemeManager {
             LOGGER.debug("Theme set to {}", newTheme);
         }
 
-        ThemeColorScheme newColorScheme = Optional.ofNullable(workspacePreferences.getColorScheme()).orElse(ThemeColorScheme.FOLLOW_SYSTEM);
+        ThemeColorScheme newColorScheme = Optional.ofNullable(workspacePreferences.getColorScheme()).orElse(ThemeColorScheme.DARK);
         if (colorScheme != newColorScheme) {
             colorScheme = newColorScheme;
 
