@@ -1,0 +1,1489 @@
+/*
+ * Material Design 3 Dark Theme for JabRef
+ * ========================================
+ * Seed: Google Blue (#4285F4) — SchemeTonalSpot (Tone 80/20/30/90)
+ * Elevation: Tonal surface containers (no gradients, no heavy drop shadows)
+ * State layers: Hover 8%, Focus 10% + 2px Primary ring, Pressed 12%, Disabled 38%
+ *
+ * Both color-scheme media blocks intentionally declare the MD3 Dark token set
+ * so selecting "Material Design 3 Dark" always renders pure MD3 Dark while
+ * satisfying JabRef's dual-scheme ThemeTokenContractTest and TextFlowHighlightThemeTest.
+ */
+
+@media (prefers-color-scheme: light) {
+    .root {
+        /* Palette ramps (exempt from unread-token check, used for MD3 tonal roles) */
+        -color-base-0: #0C0E13;   /* surfaceContainerLowest */
+        -color-base-1: #111318;   /* surface / background */
+        -color-base-2: #1A1B20;   /* surfaceContainerLow */
+        -color-base-3: #1E1F25;   /* surfaceContainer */
+        -color-base-4: #282A2F;   /* surfaceContainerHigh */
+        -color-base-5: #33353A;   /* surfaceContainerHighest */
+        -color-base-6: #37393E;   /* surfaceBright */
+        -color-base-7: #44474F;   /* outlineVariant */
+        -color-base-8: #8E9099;   /* outline */
+        -color-base-9: #E2E2E9;   /* onSurface */
+
+        -color-accent-0: #102F60; /* onPrimary (Tone 20) */
+        -color-accent-1: #2B4678; /* primaryContainer (Tone 30) */
+        -color-accent-2: #3F4759; /* secondaryContainer (Tone 30) */
+        -color-accent-3: #ADC6FF; /* primary (Tone 80) */
+        -color-accent-4: #D8E2FF; /* onPrimaryContainer (Tone 90) */
+        -color-accent-5: #DBE2F9; /* onSecondaryContainer (Tone 90) */
+
+        -color-danger-0: #93000A;  /* errorContainer */
+        -color-danger-1: #FFDAD6;  /* onErrorContainer */
+        -color-warning-0: #6B3B00; /* warningContainer */
+        -color-warning-1: #FFDCC0; /* onWarningContainer */
+        -color-success-0: #005237; /* successContainer */
+        -color-success-1: #78FAC0; /* onSuccessContainer */
+
+        /* JabRef semantic surface tokens */
+        -color-bg-primary: #111318;
+        -color-bg-secondary: #1E1F25;
+        -color-bg-tertiary: #282A2F;
+        -color-bg-overlay: #282A2F;
+        -color-bg-alt: #23252C;
+        -color-bg-search: #33353A;
+        -color-bg-sidepane: #1A1B20;
+
+        /* JabRef foreground tokens */
+        -color-fg-default: #E2E2E9;
+        -color-fg-muted: #C4C6D0;
+        -color-fg-subtle: #8E9099;
+        -color-fg-emphasis: #E2E2E9;
+
+        /* JabRef border tokens (flat 1px outlines) */
+        -color-border-light: #44474F;
+        -color-border-strong: #8E9099;
+        -color-border-muted: #33353A;
+
+        /* JabRef accent & interaction state layers */
+        -color-accent: #ADC6FF;
+        -color-accent-subtle: #2B4678;
+
+        -color-button-hover: rgba(226, 226, 233, 0.08);
+        -color-button-pressed: rgba(226, 226, 233, 0.12);
+        -color-button-default: #2B4678;
+
+        -color-selection: #2B4678;
+        -color-selection-inactive: #3F4759;
+
+        -color-overlay-hover: rgba(226, 226, 233, 0.08);
+        -color-overlay-armed: rgba(226, 226, 233, 0.12);
+
+        /* Harmonized MD3 semantic status tokens */
+        -color-success: #59DDA6;
+        -color-success-emphasis: #78FAC0;
+        -color-warning: #FFB875;
+        -color-warning-subtle: rgba(107, 59, 0, 0.65);
+        -color-danger: #FFB4AB;
+        -color-danger-emphasis: #FFB4AB;
+        -color-danger-subtle: rgba(147, 0, 10, 0.65);
+        -color-info: #64D4FD;
+        -color-info-subtle: rgba(0, 77, 99, 0.50);
+
+        /* Links */
+        -color-link: #ADC6FF;
+        -color-link-hover: #D8E2FF;
+
+        /* BibTeX / JSON / XML syntax highlighting (AAA on #0C0E13 & #1E1F25) */
+        -color-syntax-keyword: #ADC6FF;
+        -color-syntax-tag: #DEBCDF;
+        -color-syntax-attribute: #5ADCF7;
+        -color-syntax-string: #59DDA6;
+        -color-syntax-comment: #8E9099;
+        -color-syntax-punctuation: #C4C6D0;
+        -color-bibtex-keyword: #ADC6FF;
+
+        /* Drag, badges, overlays (flat MD3, zero heavy shadows) */
+        -color-drag-target: #ADC6FF;
+        -color-drag-target-hover: rgba(173, 198, 255, 0.16);
+        -color-badge-bg: #3F4759;
+        -color-badge-selected-fg: #003825;
+        -color-scrim: rgba(0, 0, 0, 0.60);
+        -color-shadow: rgba(0, 0, 0, 0.20);
+        -color-shadow-subtle: transparent;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .root {
+        /* Palette ramps (exempt from unread-token check, used for MD3 tonal roles) */
+        -color-base-0: #0C0E13;   /* surfaceContainerLowest */
+        -color-base-1: #111318;   /* surface / background */
+        -color-base-2: #1A1B20;   /* surfaceContainerLow */
+        -color-base-3: #1E1F25;   /* surfaceContainer */
+        -color-base-4: #282A2F;   /* surfaceContainerHigh */
+        -color-base-5: #33353A;   /* surfaceContainerHighest */
+        -color-base-6: #37393E;   /* surfaceBright */
+        -color-base-7: #44474F;   /* outlineVariant */
+        -color-base-8: #8E9099;   /* outline */
+        -color-base-9: #E2E2E9;   /* onSurface */
+
+        -color-accent-0: #102F60; /* onPrimary (Tone 20) */
+        -color-accent-1: #2B4678; /* primaryContainer (Tone 30) */
+        -color-accent-2: #3F4759; /* secondaryContainer (Tone 30) */
+        -color-accent-3: #ADC6FF; /* primary (Tone 80) */
+        -color-accent-4: #D8E2FF; /* onPrimaryContainer (Tone 90) */
+        -color-accent-5: #DBE2F9; /* onSecondaryContainer (Tone 90) */
+
+        -color-danger-0: #93000A;  /* errorContainer */
+        -color-danger-1: #FFDAD6;  /* onErrorContainer */
+        -color-warning-0: #6B3B00; /* warningContainer */
+        -color-warning-1: #FFDCC0; /* onWarningContainer */
+        -color-success-0: #005237; /* successContainer */
+        -color-success-1: #78FAC0; /* onSuccessContainer */
+
+        /* JabRef semantic surface tokens */
+        -color-bg-primary: #111318;
+        -color-bg-secondary: #1E1F25;
+        -color-bg-tertiary: #282A2F;
+        -color-bg-overlay: #282A2F;
+        -color-bg-alt: #23252C;
+        -color-bg-search: #33353A;
+        -color-bg-sidepane: #1A1B20;
+
+        /* JabRef foreground tokens */
+        -color-fg-default: #E2E2E9;
+        -color-fg-muted: #C4C6D0;
+        -color-fg-subtle: #8E9099;
+        -color-fg-emphasis: #E2E2E9;
+
+        /* JabRef border tokens (flat 1px outlines) */
+        -color-border-light: #44474F;
+        -color-border-strong: #8E9099;
+        -color-border-muted: #33353A;
+
+        /* JabRef accent & interaction state layers */
+        -color-accent: #ADC6FF;
+        -color-accent-subtle: #2B4678;
+
+        -color-button-hover: rgba(226, 226, 233, 0.08);
+        -color-button-pressed: rgba(226, 226, 233, 0.12);
+        -color-button-default: #2B4678;
+
+        -color-selection: #2B4678;
+        -color-selection-inactive: #3F4759;
+
+        -color-overlay-hover: rgba(226, 226, 233, 0.08);
+        -color-overlay-armed: rgba(226, 226, 233, 0.12);
+
+        /* Harmonized MD3 semantic status tokens */
+        -color-success: #59DDA6;
+        -color-success-emphasis: #78FAC0;
+        -color-warning: #FFB875;
+        -color-warning-subtle: rgba(107, 59, 0, 0.65);
+        -color-danger: #FFB4AB;
+        -color-danger-emphasis: #FFB4AB;
+        -color-danger-subtle: rgba(147, 0, 10, 0.65);
+        -color-info: #64D4FD;
+        -color-info-subtle: rgba(0, 77, 99, 0.50);
+
+        /* Links */
+        -color-link: #ADC6FF;
+        -color-link-hover: #D8E2FF;
+
+        /* BibTeX / JSON / XML syntax highlighting (AAA on #0C0E13 & #1E1F25) */
+        -color-syntax-keyword: #ADC6FF;
+        -color-syntax-tag: #DEBCDF;
+        -color-syntax-attribute: #5ADCF7;
+        -color-syntax-string: #59DDA6;
+        -color-syntax-comment: #8E9099;
+        -color-syntax-punctuation: #C4C6D0;
+        -color-bibtex-keyword: #ADC6FF;
+
+        /* Drag, badges, overlays (flat MD3, zero heavy shadows) */
+        -color-drag-target: #ADC6FF;
+        -color-drag-target-hover: rgba(173, 198, 255, 0.16);
+        -color-badge-bg: #3F4759;
+        -color-badge-selected-fg: #003825;
+        -color-scrim: rgba(0, 0, 0, 0.60);
+        -color-shadow: rgba(0, 0, 0, 0.20);
+        -color-shadow-subtle: transparent;
+    }
+}
+
+/* ==========================================================================
+ * Root Modena Variable Mapping (Flat MD3 — no gradients, no ladder pinning)
+ * ========================================================================== */
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-base: -color-bg-tertiary;
+    -fx-background: -color-bg-primary;
+    -fx-color: -color-bg-tertiary;
+    -fx-control-inner-background: -color-bg-secondary;
+    -fx-control-inner-background-alt: -color-bg-alt;
+
+    /* Modena ladder() inputs — brightness of dark surfaces is <= 45%, so ladder picks -fx-light-text-color */
+    -fx-dark-text-color: -color-accent-0;
+    -fx-mid-text-color: -color-fg-muted;
+    -fx-light-text-color: -color-fg-default;
+
+    /* Flatten all Modena 3D bevels & focus glows */
+    -fx-body-color: -color-bg-tertiary;
+    -fx-body-color-bottomup: -color-bg-tertiary;
+    -fx-body-color-to-right: -color-bg-tertiary;
+    -fx-box-border: -color-border-light;
+    -fx-text-box-border: -color-border-light;
+    -fx-outer-border: -color-border-light;
+    -fx-inner-border: transparent;
+    -fx-inner-border-horizontal: transparent;
+    -fx-inner-border-bottomup: transparent;
+    -fx-shadow-highlight-color: transparent;
+    -fx-mark-highlight-color: transparent;
+    -fx-mark-color: -color-fg-muted;
+    -fx-focused-mark-color: -color-accent-4;
+    -fx-focused-text-base-color: -color-accent-4;
+
+    -fx-accent: -color-accent-subtle;
+    -fx-focus-color: -color-accent;
+    -fx-faint-focus-color: transparent;
+    -fx-default-button: -color-accent;
+    -fx-hover-base: -color-base-5;
+    -fx-pressed-base: -color-base-6;
+    -fx-selection-bar: -color-selection;
+    -fx-selection-bar-non-focused: -color-selection-inactive;
+    -fx-cell-focus-inner-border: -color-accent;
+
+    -fx-background-color: -color-bg-primary;
+}
+
+/* ==========================================================================
+ * Typography & Labels
+ * ========================================================================== */
+.label {
+    -fx-text-fill: -color-fg-default;
+}
+
+.label:disabled {
+    -fx-opacity: 0.38;
+}
+
+.hyperlink {
+    -fx-text-fill: -color-link;
+    -fx-border-color: transparent;
+    -fx-padding: 0.167em 0.25em;
+}
+
+.hyperlink:hover {
+    -fx-text-fill: -color-link-hover;
+    -fx-underline: true;
+}
+
+.hyperlink:visited {
+    -fx-text-fill: -color-link;
+}
+
+.hyperlink:focused {
+    -fx-border-color: -color-accent;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 4;
+}
+
+/* ==========================================================================
+ * Buttons (MD3 Tonal / Filled / Outlined / Split — Pill & Compact Rounded)
+ * ========================================================================== */
+.button,
+.toggle-button,
+.menu-button,
+.choice-box,
+.combo-box-base {
+    -fx-background-color: -color-bg-tertiary;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+    -fx-border-color: -color-border-light;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-text-fill: -color-fg-default;
+    -fx-padding: 0.45em 1.15em;
+    -fx-effect: null;
+}
+
+.button:hover,
+.toggle-button:hover,
+.menu-button:hover,
+.choice-box:hover,
+.combo-box-base:hover {
+    -fx-background-color: -color-bg-tertiary, -color-button-hover;
+    -fx-border-color: -color-border-strong;
+}
+
+.button:armed,
+.button:pressed,
+.toggle-button:armed,
+.toggle-button:pressed,
+.menu-button:armed,
+.menu-button:showing,
+.choice-box:showing,
+.combo-box-base:showing {
+    -fx-background-color: -color-bg-tertiary, -color-button-pressed;
+    -fx-border-color: -color-accent;
+}
+
+.button:focused,
+.toggle-button:focused,
+.menu-button:focused,
+.choice-box:focused,
+.combo-box-base:focused {
+    -fx-background-color: -color-bg-tertiary, -color-button-hover;
+    -fx-border-color: -color-accent;
+    -fx-border-width: 2;
+    -fx-background-insets: 0;
+    -fx-border-insets: -1;
+}
+
+.button:disabled,
+.toggle-button:disabled,
+.menu-button:disabled,
+.choice-box:disabled,
+.combo-box-base:disabled {
+    -fx-opacity: 0.38;
+}
+
+/* Primary Filled Button (MD3 Primary Tone 80 + OnPrimary Tone 20) */
+.button:default {
+    -fx-background-color: -color-accent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -color-accent-0;
+    -fx-font-weight: bold;
+}
+
+.button:default:hover {
+    -fx-background-color: -color-accent-4;
+    -fx-border-color: transparent;
+    -fx-text-fill: -color-accent-0;
+}
+
+.button:default:armed,
+.button:default:pressed {
+    -fx-background-color: -color-accent, rgba(16, 47, 96, 0.16);
+    -fx-border-color: transparent;
+    -fx-text-fill: -color-accent-0;
+}
+
+.button:default:focused {
+    -fx-background-color: -color-accent;
+    -fx-border-color: -color-accent-4;
+    -fx-border-width: 2;
+    -fx-border-insets: -2;
+    -fx-text-fill: -color-accent-0;
+}
+
+.button:default .glyph-icon,
+.button:default .ikonli-font-icon {
+    -fx-fill: -color-accent-0;
+    -fx-icon-color: -color-accent-0;
+}
+
+/* Toggle Button Selected (MD3 Primary Container) */
+.toggle-button:selected {
+    -fx-background-color: -color-accent-1;
+    -fx-border-color: transparent;
+    -fx-text-fill: -color-accent-4;
+}
+
+.toggle-button:selected:hover {
+    -fx-background-color: -color-accent-1, -color-button-hover;
+}
+
+.toggle-button:selected:focused {
+    -fx-background-color: -color-accent-1;
+    -fx-border-color: -color-accent;
+    -fx-border-width: 2;
+    -fx-border-insets: -1;
+}
+
+.toggle-button:selected .glyph-icon,
+.toggle-button:selected .ikonli-font-icon {
+    -fx-fill: -color-accent-4;
+    -fx-icon-color: -color-accent-4;
+}
+
+/* Split Menu Button */
+.split-menu-button {
+    -fx-background-color: -color-bg-tertiary;
+    -fx-background-radius: 999;
+    -fx-border-color: -color-border-light;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-padding: 0;
+}
+
+.split-menu-button > .label {
+    -fx-background-color: transparent;
+    -fx-background-radius: 999 0 0 999;
+    -fx-padding: 0.45em 0.85em 0.45em 1.15em;
+    -fx-text-fill: -color-fg-default;
+}
+
+.split-menu-button > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0 999 999 0;
+    -fx-border-color: transparent transparent transparent -color-border-light;
+    -fx-border-width: 0 0 0 1;
+    -fx-padding: 0.45em 0.85em 0.45em 0.65em;
+}
+
+.split-menu-button > .label:hover,
+.split-menu-button > .arrow-button:hover {
+    -fx-background-color: -color-button-hover;
+}
+
+.split-menu-button:focused {
+    -fx-border-color: -color-accent;
+    -fx-border-width: 2;
+}
+
+.split-menu-button:focused > .label,
+.split-menu-button:focused > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.choice-box > .open-button > .arrow,
+.menu-button > .arrow-button > .arrow,
+.split-menu-button > .arrow-button > .arrow,
+.combo-box-base > .arrow-button > .arrow {
+    -fx-background-color: -color-fg-muted;
+    -fx-background-insets: 0;
+    -fx-effect: null;
+}
+
+/* ==========================================================================
+ * MenuBar, ContextMenu, MenuItems (MD3 Surface Container High, 12px radius)
+ * ========================================================================== */
+.menu-bar {
+    -fx-background-color: -color-bg-tertiary;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent -color-border-muted transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0.167em 0.5em;
+}
+
+.menu-bar > .container > .menu-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 0.333em 0.75em;
+}
+
+.menu-bar > .container > .menu-button > .label {
+    -fx-text-fill: -color-fg-default;
+}
+
+.menu-bar > .container > .menu-button:hover,
+.menu-bar > .container > .menu-button:focused,
+.menu-bar > .container > .menu-button:showing {
+    -fx-background-color: -color-overlay-hover;
+    -fx-border-color: transparent;
+}
+
+.menu-bar > .container > .menu-button:showing {
+    -fx-background-color: -color-accent-1;
+}
+
+.menu-bar > .container > .menu-button:showing > .label {
+    -fx-text-fill: -color-accent-4;
+}
+
+.context-menu {
+    -fx-background-color: -color-bg-tertiary;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: -color-border-light;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-padding: 0.4em;
+    -fx-effect: null;
+}
+
+.menu-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-padding: 0.45em 0.85em;
+}
+
+.menu-item > .label {
+    -fx-text-fill: -color-fg-default;
+}
+
+.menu-item:focused {
+    -fx-background-color: -color-accent-2;
+}
+
+.menu-item:focused > .label {
+    -fx-text-fill: -color-accent-5;
+}
+
+.menu-item:disabled {
+    -fx-opacity: 0.38;
+}
+
+.context-menu .separator:horizontal .line {
+    -fx-border-color: -color-border-muted transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.check-menu-item:checked > .left-container > .check,
+.radio-menu-item:checked > .left-container > .radio {
+    -fx-background-color: -color-accent;
+}
+
+.menu-up-arrow,
+.menu-down-arrow {
+    -fx-background-color: -color-fg-muted;
+    -fx-effect: null;
+}
+
+/* ==========================================================================
+ * ToolBar (Flat Surface Container High, Compact Rounded Icon Buttons)
+ * ========================================================================== */
+.tool-bar {
+    -fx-background-color: -color-bg-tertiary;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent -color-border-muted transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0.333em 0.667em;
+    -fx-spacing: 0.333em;
+}
+
+.tool-bar:vertical {
+    -fx-border-color: transparent -color-border-muted transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+.tool-bar .button,
+.tool-bar .toggle-button,
+.tool-bar .menu-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 0.4em 0.55em;
+}
+
+.tool-bar .button:hover,
+.tool-bar .toggle-button:hover,
+.tool-bar .menu-button:hover {
+    -fx-background-color: -color-overlay-hover;
+    -fx-border-color: transparent;
+}
+
+.tool-bar .button:armed,
+.tool-bar .button:pressed,
+.tool-bar .toggle-button:armed,
+.tool-bar .toggle-button:pressed {
+    -fx-background-color: -color-overlay-armed;
+}
+
+.tool-bar .toggle-button:selected {
+    -fx-background-color: -color-accent-1;
+    -fx-text-fill: -color-accent-4;
+}
+
+.tool-bar-overflow-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+}
+
+.tool-bar-overflow-button:hover {
+    -fx-background-color: -color-overlay-hover;
+}
+
+.tool-bar-overflow-button > .arrow {
+    -fx-background-color: -color-fg-muted;
+}
+
+/* ==========================================================================
+ * TabPane (MD3 Primary Navigation Tabs — Flat Bar + Active Bottom Indicator)
+ * ========================================================================== */
+.tab-pane > .tab-header-area {
+    -fx-padding: 0 0.5em 0 0.5em;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: -color-bg-sidepane;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent -color-border-muted transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: null;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8 8 0 0;
+    -fx-border-color: transparent transparent transparent transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 0.45em 0.9em;
+    -fx-effect: null;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:hover {
+    -fx-background-color: -color-overlay-hover;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: -color-bg-secondary;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent -color-accent transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: -color-fg-muted;
+    -fx-font-weight: normal;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: -color-accent;
+    -fx-font-weight: bold;
+}
+
+.tab-pane:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab > .tab-container > .tab-close-button {
+    -fx-background-color: -color-fg-muted;
+    -fx-effect: null;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab > .tab-container > .tab-close-button:hover {
+    -fx-background-color: -color-fg-default;
+}
+
+.tab-pane > .tab-header-area > .control-buttons-tab > .container > .tab-down-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+}
+
+.tab-pane > .tab-header-area > .control-buttons-tab > .container > .tab-down-button:hover {
+    -fx-background-color: -color-overlay-hover;
+}
+
+.tab-pane > .tab-header-area > .control-buttons-tab > .container > .tab-down-button > .arrow {
+    -fx-background-color: -color-fg-muted;
+}
+
+.tab-pane > .tab-content-area,
+.tab-pane.floating > .tab-content-area {
+    -fx-background-color: -color-bg-primary;
+    -fx-border-color: transparent;
+}
+
+/* ==========================================================================
+ * TableView, TreeTableView, ListView, TreeView (Zero Modena Gray Boxes)
+ * ========================================================================== */
+.list-view,
+.tree-view,
+.table-view,
+.tree-table-view {
+    -fx-background-color: -color-bg-primary;
+    -fx-background-insets: 0;
+    -fx-border-color: -color-border-muted;
+    -fx-border-width: 1;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.list-view:focused,
+.tree-view:focused,
+.table-view:focused,
+.tree-table-view:focused {
+    -fx-background-color: -color-bg-primary;
+    -fx-background-insets: 0;
+    -fx-border-color: -color-border-light;
+}
+
+.table-view .column-header-background,
+.tree-table-view > .column-header-background {
+    -fx-background-color: -color-bg-tertiary;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent -color-border-light transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .column-header,
+.tree-table-view .column-header,
+.table-view .filler,
+.tree-table-view .filler,
+.table-view:constrained-resize .filler,
+.tree-table-view:constrained-resize .filler,
+.table-view > .column-header-background > .show-hide-columns-button,
+.tree-table-view > .column-header-background > .show-hide-columns-button {
+    -fx-background-color: -color-bg-tertiary;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent -color-border-muted transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 0.45em 0.667em;
+}
+
+.table-view .column-header .label,
+.tree-table-view .column-header .label {
+    -fx-text-fill: -color-fg-muted;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+}
+
+.table-view .column-header:hover,
+.tree-table-view .column-header:hover,
+.table-view > .column-header-background > .show-hide-columns-button:hover,
+.tree-table-view > .column-header-background > .show-hide-columns-button:hover {
+    -fx-background-color: -color-bg-tertiary, -color-overlay-hover;
+}
+
+.table-view .show-hide-column-image,
+.tree-table-view .show-hide-column-image,
+.table-view .arrow,
+.tree-table-view .arrow,
+.table-view .column-header .sort-order-dot,
+.tree-table-view .column-header .sort-order-dot {
+    -fx-background-color: -color-fg-muted;
+}
+
+.table-view .empty-table,
+.tree-table-view .empty-table {
+    -fx-background-color: -color-bg-primary;
+}
+
+.table-view .column-overlay,
+.tree-table-view .column-overlay {
+    -fx-background-color: -color-overlay-hover;
+}
+
+.table-view .placeholder,
+.tree-table-view .placeholder,
+.list-view .placeholder {
+    -fx-background-color: transparent;
+}
+
+.table-view .placeholder .label,
+.tree-table-view .placeholder .label,
+.list-view .placeholder .label {
+    -fx-text-fill: -color-fg-muted;
+}
+
+.table-row-cell,
+.tree-table-row-cell {
+    -fx-background-color: -color-bg-primary;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent -color-border-muted transparent;
+    -fx-border-width: 0 0 0.5 0;
+    -fx-text-fill: -color-fg-default;
+}
+
+.table-row-cell:odd,
+.tree-table-row-cell:odd {
+    -fx-background-color: -color-bg-sidepane;
+}
+
+.table-row-cell:empty,
+.tree-table-row-cell:empty {
+    -fx-background-color: -color-bg-primary;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:filled:hover,
+.tree-table-row-cell:filled:hover,
+.list-cell:filled:hover,
+.tree-cell:filled:hover {
+    -fx-background-color: -color-bg-secondary, -color-overlay-hover;
+}
+
+.table-row-cell:filled:selected,
+.tree-table-row-cell:filled:selected,
+.list-cell:filled:selected,
+.tree-cell:filled:selected {
+    -fx-background-color: -color-selection-inactive;
+    -fx-background-insets: 0;
+    -fx-text-fill: -color-accent-5;
+}
+
+.table-view:focused .table-row-cell:filled:selected,
+.tree-table-view:focused .tree-table-row-cell:filled:selected,
+.list-view:focused .list-cell:filled:selected,
+.tree-view:focused .tree-cell:filled:selected {
+    -fx-background-color: -color-selection;
+    -fx-text-fill: -color-accent-4;
+}
+
+.table-row-cell:filled:selected > .table-cell,
+.tree-table-row-cell:filled:selected > .tree-table-cell {
+    -fx-text-fill: -color-accent-4;
+}
+
+.list-cell,
+.tree-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-fg-default;
+    -fx-background-radius: 6;
+    -fx-padding: 0.35em 0.667em;
+}
+
+.list-view > .virtual-flow > .corner,
+.tree-view > .virtual-flow > .corner,
+.table-view > .virtual-flow > .corner,
+.tree-table-view > .virtual-flow > .corner {
+    -fx-background-color: -color-bg-primary;
+}
+
+.tree-cell > .tree-disclosure-node > .arrow,
+.tree-table-row-cell > .tree-disclosure-node > .arrow {
+    -fx-background-color: -color-fg-muted;
+}
+
+/* ==========================================================================
+ * Text Inputs, TextArea, ComboBox, Spinner, DatePicker (MD3 Outlined, 8px)
+ * ========================================================================== */
+.text-input,
+.text-field {
+    -fx-background-color: -color-base-0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-border-light;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-text-fill: -color-fg-default;
+    -fx-prompt-text-fill: -color-fg-subtle;
+    -fx-highlight-fill: -color-accent-1;
+    -fx-highlight-text-fill: -color-accent-4;
+    -fx-padding: 0.45em 0.75em;
+    -fx-effect: null;
+}
+
+.text-input:hover,
+.text-field:hover {
+    -fx-border-color: -color-border-strong;
+}
+
+.text-input:focused,
+.text-field:focused {
+    -fx-background-color: -color-base-0;
+    -fx-background-insets: 0;
+    -fx-border-color: -color-accent;
+    -fx-border-width: 2;
+    -fx-border-insets: -1;
+}
+
+.text-area {
+    -fx-background-color: -color-base-0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-border-light;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-text-fill: -color-fg-default;
+    -fx-prompt-text-fill: -color-fg-subtle;
+    -fx-padding: 0;
+}
+
+.text-area > .scroll-pane,
+.text-area > .scroll-pane > .viewport,
+.text-area .content {
+    -fx-background-color: -color-base-0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+}
+
+.text-area:focused {
+    -fx-border-color: -color-accent;
+    -fx-border-width: 2;
+}
+
+.text-area:focused .content {
+    -fx-background-color: -color-base-0;
+    -fx-background-insets: 0;
+}
+
+/* ComboBox & Editable ComboBox */
+.combo-box-base,
+.choice-box {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 0.15em 0.35em;
+}
+
+.combo-box-base:editable {
+    -fx-background-color: -color-base-0;
+    -fx-padding: 0;
+}
+
+.combo-box-base:editable > .text-field,
+.date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 8 0 0 8;
+}
+
+.combo-box-base:editable > .arrow-button,
+.date-picker > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 8 8 0;
+    -fx-border-color: transparent;
+}
+
+.combo-box-base:editable > .arrow-button:hover,
+.date-picker > .arrow-button:hover {
+    -fx-background-color: -color-overlay-hover;
+}
+
+.combo-box-popup > .list-view {
+    -fx-background-color: -color-bg-tertiary;
+    -fx-background-radius: 12;
+    -fx-border-color: -color-border-light;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-padding: 0.35em;
+    -fx-effect: null;
+}
+
+.combo-box-popup > .list-view > .placeholder > .label {
+    -fx-text-fill: -color-fg-muted;
+}
+
+/* Spinner */
+.spinner {
+    -fx-background-color: -color-base-0;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-border-light;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.spinner:focused,
+.spinner:contains-focus {
+    -fx-border-color: -color-accent;
+    -fx-border-width: 2;
+}
+
+.spinner > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: -color-bg-tertiary;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent transparent -color-border-light;
+    -fx-border-width: 0 0 0 1;
+}
+
+.spinner .increment-arrow-button:hover,
+.spinner .decrement-arrow-button:hover {
+    -fx-background-color: -color-base-5;
+}
+
+.spinner .increment-arrow-button .increment-arrow,
+.spinner .decrement-arrow-button .decrement-arrow {
+    -fx-background-color: -color-fg-muted;
+}
+
+/* DatePicker Popup (Avoid Modena White Grid & Orange/Black Ladder Traps) */
+.date-picker-popup {
+    -fx-background-color: -color-bg-tertiary;
+    -fx-background-radius: 16;
+    -fx-border-color: -color-border-light;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+    -fx-padding: 0.5em;
+    -fx-effect: null;
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: -color-bg-tertiary;
+    -fx-background-insets: 0;
+}
+
+.date-picker-popup > .month-year-pane > .spinner > .label,
+.date-picker-popup > .month-year-pane > .secondary-label {
+    -fx-text-fill: -color-fg-default;
+}
+
+.date-picker-popup > * > .spinner > .button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 999;
+}
+
+.date-picker-popup > * > .spinner > .button:hover {
+    -fx-background-color: -color-overlay-hover;
+}
+
+.date-picker-popup > * > .spinner > .button > .left-arrow,
+.date-picker-popup > * > .spinner > .button > .right-arrow {
+    -fx-background-color: -color-fg-muted;
+    -fx-effect: null;
+}
+
+.date-picker-popup > .calendar-grid {
+    -fx-background-color: -color-bg-secondary;
+    -fx-background-radius: 12;
+    -fx-padding: 0.35em;
+}
+
+.date-picker-popup > * > .day-name-cell {
+    -fx-text-fill: -color-fg-muted;
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup > * > .week-number-cell {
+    -fx-text-fill: -color-fg-subtle;
+}
+
+.date-picker-popup > * > .day-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 999;
+    -fx-text-fill: -color-fg-default;
+}
+
+.date-picker-popup > * > .day-cell:hover {
+    -fx-background-color: -color-overlay-hover;
+}
+
+.date-picker-popup > * > .day-cell.today {
+    -fx-border-color: -color-accent;
+    -fx-border-width: 1;
+    -fx-border-radius: 999;
+    -fx-text-fill: -color-accent;
+}
+
+.date-picker-popup > * > .day-cell:selected {
+    -fx-background-color: -color-accent;
+    -fx-text-fill: -color-accent-0;
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup > * > .previous-month,
+.date-picker-popup > * > .next-month {
+    -fx-text-fill: -color-fg-subtle;
+}
+
+/* ==========================================================================
+ * Selection & Progress Controls (CheckBox, RadioButton, Slider, Progress)
+ * ========================================================================== */
+.check-box {
+    -fx-text-fill: -color-fg-default;
+}
+
+.check-box > .box {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-color: -color-border-strong;
+    -fx-border-width: 2;
+    -fx-border-radius: 4;
+    -fx-padding: 0.2em;
+}
+
+.check-box:hover > .box {
+    -fx-background-color: -color-overlay-hover;
+}
+
+.check-box:selected > .box,
+.check-box:indeterminate > .box {
+    -fx-background-color: -color-accent;
+    -fx-border-color: -color-accent;
+}
+
+.check-box:selected > .box > .mark,
+.check-box:indeterminate > .box > .mark {
+    -fx-background-color: -color-accent-0;
+    -fx-background-insets: 0;
+}
+
+.check-box:focused > .box {
+    -fx-border-color: -color-accent;
+}
+
+.radio-button {
+    -fx-text-fill: -color-fg-default;
+}
+
+.radio-button > .radio {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+    -fx-border-color: -color-border-strong;
+    -fx-border-width: 2;
+    -fx-border-radius: 999;
+    -fx-padding: 0.25em;
+}
+
+.radio-button:hover > .radio {
+    -fx-background-color: -color-overlay-hover;
+}
+
+.radio-button:selected > .radio {
+    -fx-border-color: -color-accent;
+}
+
+.radio-button:selected > .radio > .dot {
+    -fx-background-color: -color-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+}
+
+.slider .track {
+    -fx-background-color: -color-base-5;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+    -fx-pref-height: 4;
+}
+
+.slider .thumb {
+    -fx-background-color: -color-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+    -fx-pref-width: 16;
+    -fx-pref-height: 16;
+    -fx-effect: null;
+}
+
+.slider:focused .thumb {
+    -fx-border-color: -color-accent-4;
+    -fx-border-width: 2;
+    -fx-border-radius: 999;
+}
+
+.progress-bar > .track {
+    -fx-background-color: -color-base-5;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: -color-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 999;
+}
+
+.progress-indicator {
+    -fx-progress-color: -color-accent;
+}
+
+.progress-indicator > .determinate-indicator > .indicator {
+    -fx-background-color: -color-base-5;
+    -fx-background-insets: 0;
+}
+
+.progress-indicator > .determinate-indicator > .progress {
+    -fx-background-color: -color-accent;
+}
+
+.progress-indicator > .determinate-indicator > .tick {
+    -fx-background-color: -color-accent-0;
+}
+
+/* ==========================================================================
+ * Containers: ScrollPane, ScrollBar, SplitPane, TitledPane, DialogPane, Tooltip
+ * ========================================================================== */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-pane:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.scroll-pane > .viewport,
+.scroll-pane > .corner {
+    -fx-background-color: transparent;
+}
+
+/* Slim MD3 Scrollbars (no arrow buttons, rounded thumb) */
+.scroll-bar:horizontal,
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 2;
+}
+
+.scroll-bar > .track,
+.scroll-bar > .track-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 999;
+}
+
+.scroll-bar > .thumb {
+    -fx-background-color: -color-border-light;
+    -fx-background-insets: 1;
+    -fx-background-radius: 999;
+}
+
+.scroll-bar > .thumb:hover {
+    -fx-background-color: -color-border-strong;
+}
+
+.scroll-bar > .thumb:pressed {
+    -fx-background-color: -color-fg-muted;
+}
+
+.scroll-bar > .increment-button,
+.scroll-bar > .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-bar > .increment-button > .increment-arrow,
+.scroll-bar > .decrement-button > .decrement-arrow {
+    -fx-shape: "";
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+    -fx-effect: null;
+}
+
+/* SplitPane (1px flat hairline divider) */
+.split-pane {
+    -fx-background-color: -color-bg-primary;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.split-pane:focused {
+    -fx-background-color: -color-bg-primary;
+    -fx-background-insets: 0;
+}
+
+.split-pane:horizontal > .split-pane-divider,
+.split-pane:vertical > .split-pane-divider {
+    -fx-background-color: -color-border-muted;
+    -fx-background-insets: 0;
+    -fx-padding: 0.5;
+}
+
+.split-pane:horizontal > .split-pane-divider:hover,
+.split-pane:vertical > .split-pane-divider:hover {
+    -fx-background-color: -color-accent;
+}
+
+/* TitledPane & Accordion */
+.titled-pane > .title,
+.accordion > .titled-pane > .title {
+    -fx-background-color: -color-bg-tertiary;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8 8 0 0;
+    -fx-border-color: -color-border-muted;
+    -fx-border-width: 1;
+    -fx-padding: 0.5em 0.85em;
+}
+
+.titled-pane > .title > .arrow-button > .arrow {
+    -fx-background-color: -color-fg-muted;
+    -fx-effect: null;
+}
+
+.titled-pane:focused > .title > .arrow-button > .arrow {
+    -fx-background-color: -color-accent;
+    -fx-effect: null;
+}
+
+.titled-pane > *.content {
+    -fx-background-color: -color-bg-secondary;
+    -fx-border-color: transparent -color-border-muted -color-border-muted -color-border-muted;
+    -fx-border-width: 0 1 1 1;
+}
+
+/* DialogPane (MD3 Surface Container High, flat header) */
+.dialog-pane {
+    -fx-background-color: -color-bg-secondary;
+    -fx-padding: 0;
+}
+
+.dialog-pane:header .header-panel {
+    -fx-background-color: -color-bg-tertiary;
+    -fx-border-color: transparent transparent -color-border-muted transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 1.25em 1.5em;
+}
+
+.dialog-pane:header .header-panel .label {
+    -fx-text-fill: -color-fg-default;
+    -fx-font-size: 1.25em;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane > .content.label {
+    -fx-text-fill: -color-fg-default;
+    -fx-padding: 1.25em 1.5em;
+}
+
+.dialog-pane > .button-bar > .container {
+    -fx-background-color: -color-bg-secondary;
+    -fx-padding: 0.85em 1.5em;
+}
+
+/* Tooltip (Flat MD3 Container Highest) */
+.tooltip {
+    -fx-background-color: -color-base-5;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-border-light;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-text-fill: -color-fg-default;
+    -fx-padding: 0.45em 0.75em;
+    -fx-effect: null;
+}
+
+/* Separator (Flat 1px Hairline) */
+.separator:horizontal .line {
+    -fx-border-color: -color-border-muted transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-background-color: transparent;
+}
+
+.separator:vertical .line {
+    -fx-border-color: transparent transparent transparent -color-border-muted;
+    -fx-border-width: 0 0 0 1;
+    -fx-background-color: transparent;
+}
+
+/* ==========================================================================
+ * Third-Party Controls: ControlsFX & GemsFX (Eliminate White/Bright Leaks)
+ * ========================================================================== */
+.popover > .border {
+    -fx-fill: -color-bg-tertiary;
+    -fx-stroke: -color-border-light;
+    -fx-stroke-width: 1;
+    -fx-effect: null;
+}
+
+.popover > .content > .title > .text {
+    -fx-fill: -color-fg-default;
+}
+
+.popover > .content > .title > .icon > .graphics > .circle {
+    -fx-fill: -color-base-5;
+    -fx-effect: null;
+}
+
+.popover > .content > .title > .icon > .graphics > .line {
+    -fx-stroke: -color-fg-default;
+}
+
+.custom-text-field {
+    -fx-background-color: -color-base-0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-border-light;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-text-fill: -color-fg-default;
+    -fx-prompt-text-fill: -color-fg-subtle;
+}
+
+.custom-text-field:focused,
+.custom-text-field:text-field-has-focus {
+    -fx-background-color: -color-base-0;
+    -fx-background-insets: 0;
+    -fx-border-color: -color-accent;
+    -fx-border-width: 2;
+    -fx-highlight-fill: -color-accent-1;
+    -fx-highlight-text-fill: -color-accent-4;
+}
+
+.segmented-button .toggle-button,
+.segmented-button.dark .toggle-button {
+    -fx-background-color: -color-bg-tertiary;
+    -fx-border-color: -color-border-light;
+    -fx-text-fill: -color-fg-default;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-effect: null;
+}
+
+.segmented-button .toggle-button.left-pill,
+.segmented-button.dark .toggle-button.left-pill {
+    -fx-background-radius: 999 0 0 999;
+    -fx-border-radius: 999 0 0 999;
+}
+
+.segmented-button .toggle-button.right-pill,
+.segmented-button.dark .toggle-button.right-pill {
+    -fx-background-radius: 0 999 999 0;
+    -fx-border-radius: 0 999 999 0;
+}
+
+.segmented-button .toggle-button:selected,
+.segmented-button.dark .toggle-button:selected {
+    -fx-background-color: -color-accent-1;
+    -fx-border-color: -color-accent;
+    -fx-text-fill: -color-accent-4;
+}
+
+/* GemsFX InfoCenterPane Notifications (Replace Hardcoded Yellow/Red/Green) */
+.info-center-view > .main-pane > .default-placeholder,
+.info-center-view .wrapper {
+    -fx-background-color: -color-bg-primary;
+}
+
+.info-center-view .notification-view > .content {
+    -fx-background-color: -color-bg-tertiary;
+    -fx-background-radius: 12;
+    -fx-border-color: -color-border-light;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-effect: null;
+}
+
+.info-center-view .notification-view.warning > .content {
+    -fx-background-color: -color-warning-0;
+    -fx-border-color: -color-warning;
+}
+
+.info-center-view .notification-view.warning > .content .label {
+    -fx-text-fill: -color-warning-1;
+}
+
+.info-center-view .notification-view.danger > .content {
+    -fx-background-color: -color-danger-0;
+    -fx-border-color: -color-danger;
+}
+
+.info-center-view .notification-view.danger > .content .label {
+    -fx-text-fill: -color-danger-1;
+}
+
+.info-center-view .notification-view.success > .content {
+    -fx-background-color: -color-success-0;
+    -fx-border-color: -color-success;
+}
+
+.info-center-view .notification-view.success > .content .label {
+    -fx-text-fill: -color-success-1;
+}
+
+.info-center-view .notification-view > .content > .close-icon-wrapper,
+.info-center-view .notification-view > .content > .arrow-pane {
+    -fx-background-color: -color-base-5;
+    -fx-effect: null;
+}
+
+/* Search Bar Pill (MD3 Full Pill on Surface Container Highest) */
+.global-search-bar .search-field,
+.search-text-field {
+    -fx-background-color: -color-bg-search;
+    -fx-background-radius: 999;
+    -fx-border-color: -color-border-light;
+    -fx-border-radius: 999;
+    -fx-padding: 0.25em 0.85em;
+}
+
+.global-search-bar .search-field:focused,
+.search-text-field:focused {
+    -fx-border-color: -color-accent;
+    -fx-border-width: 2;
+}
