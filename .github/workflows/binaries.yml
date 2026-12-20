@@ -105,6 +105,11 @@ on:
         type: boolean
         required: false
         default: true
+      windows-only:
+        description: "Build Windows JabGUI installer and portable package only"
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   actions: write
@@ -399,12 +404,16 @@ jobs:
     outputs:
       matrix: ${{ steps.set.outputs.matrix }}
       jabkit-native-matrix: ${{ steps.set.outputs.jabkit-native-matrix }}
+      windows-only: ${{ steps.set.outputs.windows-only }}
     steps:
       - id: set
         name: Compute Matrix
         shell: bash
         env:
           SHOULD_NOTARIZE: ${{ needs.conditions.outputs.should-notarize }}
+          EVENT_NAME: ${{ github.event_name }}
+          REPOSITORY: ${{ github.repository }}
+          INPUT_WINDOWS_ONLY: ${{ github.event.inputs.windows-only }}
         run: |
           # if you change the os version rename all other occurrences
           MATRIX_JSON='{
@@ -457,7 +466,18 @@ jobs:
             ]
           }'
 
-          if [[ "$GITHUB_REF" != "refs/heads/main" && "$GITHUB_REF" != "refs/heads/black-forest" && "$SHOULD_NOTARIZE" != "true" ]]; then
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            WINDOWS_ONLY="${INPUT_WINDOWS_ONLY:-true}"
+          elif [[ "$REPOSITORY" != "JabRef/jabref" ]]; then
+            WINDOWS_ONLY="true"
+          else
+            WINDOWS_ONLY="false"
+          fi
+          echo "windows-only=$WINDOWS_ONLY" >> "$GITHUB_OUTPUT"
+
+          if [[ "$WINDOWS_ONLY" == "true" ]]; then
+            MATRIX_JSON="$(jq -c '.include |= map(select(.os == "windows-latest"))' <<<"$MATRIX_JSON")"
+          elif [[ "$GITHUB_REF" != "refs/heads/main" && "$GITHUB_REF" != "refs/heads/black-forest" && "$SHOULD_NOTARIZE" != "true" ]]; then
             # drop macos-15-intel
             MATRIX_JSON="$(jq -c ' .include |= map(select(.os != "macos-15-intel")) ' <<<"$MATRIX_JSON")"
           else
@@ -735,7 +755,8 @@ jobs:
         if: needs.conditions.outputs.should-build == 'true'
         run: >
           gradle --parallel
-          :jabgui:jpackage :jabkit:jpackage :jabls-cli:jpackage :jabsrv-cli:jpackage
+          :jabgui:jpackage
+          ${{ needs.compute-matrix.outputs.windows-only != 'true' && ':jabkit:jpackage :jabls-cli:jpackage :jabsrv-cli:jpackage' || '' }}
           ${{ matrix.os == 'ubuntu-22.04' && ':jabgui:shadowJar :jabkit:shadowJar :jabls-cli:shadowJar :jabsrv-cli:shadowJar' || '' }}
         env:
           VERSION: ${{ needs.pre-build.outputs.AssemblySemVer }}
@@ -823,7 +844,7 @@ jobs:
       # package all components, JabKit should be available the fastest - JabGui as last, because build requires the most time
 
       - uses: ./.github/actions/package
-        if: needs.conditions.outputs.should-build == 'true'
+        if: needs.conditions.outputs.should-build == 'true' && needs.compute-matrix.outputs.windows-only != 'true'
         name: Package JabKit
         with:
           component: jabkit
@@ -843,7 +864,7 @@ jobs:
           subdir: "/tools"
           secretsPresent: "${{ needs.conditions.outputs.secretspresent }}"
       - uses: ./.github/actions/package
-        if: needs.conditions.outputs.should-build == 'true'
+        if: needs.conditions.outputs.should-build == 'true' && needs.compute-matrix.outputs.windows-only != 'true'
         name: Package JabRef Language Server
         id: jabls-cli
         with:
@@ -864,7 +885,7 @@ jobs:
           subdir: "/tools"
           secretsPresent: "${{ needs.conditions.outputs.secretspresent }}"
       - uses: ./.github/actions/package
-        if: needs.conditions.outputs.should-build == 'true'
+        if: needs.conditions.outputs.should-build == 'true' && needs.compute-matrix.outputs.windows-only != 'true'
         name: Package JabRef HTTP Server
         with:
           component: jabsrv-cli
@@ -928,8 +949,8 @@ jobs:
           compression-level: 0 # no compression
 
   flatpak:
-    needs: [ build, conditions, flatpak-channel, pre-build ]
-    if: needs.conditions.outputs.should-build == 'true' && needs.flatpak-channel.outputs.channel != 'unsupported'
+    needs: [ build, compute-matrix, conditions, flatpak-channel, pre-build ]
+    if: needs.conditions.outputs.should-build == 'true' && needs.flatpak-channel.outputs.channel != 'unsupported' && needs.compute-matrix.outputs.windows-only != 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -1020,6 +1041,7 @@ jobs:
 
   jabkit-native:
     needs: [ compute-matrix, conditions, disk-space-check, pre-build ]
+    if: needs.compute-matrix.outputs.windows-only != 'true'
     strategy:
       fail-fast: false
       matrix:
