@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 @AllowedToUseClassGetResource("The previews are bundled next to the themes.")
 public enum ThemePreset {
     JABREF(Localization.lang("JabRef theme"), "themes.jabref.org/jabref-theme.css", null),
+    MATERIAL_DARK("Material Design 3 Dark", "internal/material3-dark.css", null),
     EVERFOREST("Everforest", "themes.jabref.org/everforest.css", JABREF),
     NORD("Nord", "themes.jabref.org/nord.css", JABREF),
     PAPERS("Papers", "themes.jabref.org/papers.css", JABREF),
@@ -112,7 +113,11 @@ public enum ThemePreset {
     public Optional<URL> getPreview(ThemeColorScheme colorScheme) {
         String baseName = css.substring(css.lastIndexOf('/') + 1, css.length() - ".css".length());
         String scheme = colorScheme == ThemeColorScheme.LIGHT ? "light" : "dark";
-        return Optional.ofNullable(ThemePreset.class.getResource("preview/" + baseName + "-" + scheme + ".png"));
+        URL preview = ThemePreset.class.getResource("preview/" + baseName + "-" + scheme + ".png");
+        if (preview == null && this == MATERIAL_DARK) {
+            preview = ThemePreset.class.getResource("preview/jabref-theme-dark.png");
+        }
+        return Optional.ofNullable(preview);
     }
 
     public StyleSheet getStyleSheet() {
